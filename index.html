@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">◇</span>
+        <span class="logo-text">Dashboard</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">◈</span>
+          Overview
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">▢</span>
+          Analytics
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">○</span>
+          Projects
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">△</span>
+          Reports
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">◐</span>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user">
+          <div class="user-avatar">JD</div>
+          <div class="user-info">
+            <span class="user-name">Jane Doe</span>
+            <span class="user-role">Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <h1>Overview</h1>
+        <div class="header-actions">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" placeholder="Search..." aria-label="Search">
+          </div>
+          <button class="btn btn-primary">+ New Report</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Revenue</span>
+            <span class="stat-trend up">+12.5%</span>
+          </div>
+          <div class="stat-value">$54,239</div>
+          <div class="stat-chart" id="chart-revenue"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Active Users</span>
+            <span class="stat-trend up">+8.2%</span>
+          </div>
+          <div class="stat-value">2,847</div>
+          <div class="stat-chart" id="chart-users"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Conversion Rate</span>
+            <span class="stat-trend down">-2.4%</span>
+          </div>
+          <div class="stat-value">3.24%</div>
+          <div class="stat-chart" id="chart-conversion"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Orders</span>
+            <span class="stat-trend up">+23.1%</span>
+          </div>
+          <div class="stat-value">1,429</div>
+          <div class="stat-chart" id="chart-orders"></div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2>Revenue Trend</h2>
+            <select class="chart-select" aria-label="Time range">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card pie-card">
+          <div class="card-header">
+            <h2>Traffic Sources</h2>
+          </div>
+          <div class="chart-container pie-container">
+            <canvas id="trafficChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-header">
+          <h2>Recent Activity</h2>
+          <a href="#" class="link">View all</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Due Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="project-cell">
+                    <span class="project-dot" style="--color: #22c55e"></span>
+                    Website Redesign
+                  </div>
+                </td>
+                <td><span class="badge badge-success">Completed</span></td>
+                <td>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                  </div>
+                </td>
+                <td>Feb 20, 2025</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="project-cell">
+                    <span class="project-dot" style="--color: #3b82f6"></span>
+                    Mobile App v2
+                  </div>
+                </td>
+                <td><span class="badge badge-info">In Progress</span></td>
+                <td>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 72%"></div>
+                  </div>
+                </td>
+                <td>Mar 5, 2025</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="project-cell">
+                    <span class="project-dot" style="--color: #f59e0b"></span>
+                    API Integration
+                  </div>
+                </td>
+                <td><span class="badge badge-warning">Pending</span></td>
+                <td>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 45%"></div>
+                  </div>
+                </td>
+                <td>Mar 15, 2025</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="project-cell">
+                    <span class="project-dot" style="--color: #8b5cf6"></span>
+                    Dashboard Update
+                  </div>
+                </td>
+                <td><span class="badge badge-info">In Progress</span></td>
+                <td>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 90%"></div>
+                  </div>
+                </td>
+                <td>Feb 28, 2025</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="project-cell">
+                    <span class="project-dot" style="--color: #ec4899"></span>
+                    Marketing Campaign
+                  </div>
+                </td>
+                <td><span class="badge badge-success">Completed</span></td>
+                <td>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                  </div>
+                </td>
+                <td>Feb 18, 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
